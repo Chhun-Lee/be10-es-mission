@@ -3,6 +3,7 @@ package com.back.domain.search.service;
 import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
+import org.springframework.data.domain.PageRequest;
 import com.back.domain.search.repository.SearchProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +36,12 @@ public class SearchService {
         }
 
         return result;
+    }
+
+    public List<String> autoComplete(String keyword) {
+        return searchProductRepository.findByAutoName(keyword, PageRequest.of(0, 5))
+                .map(SearchProduct::getName)
+                .getContent();
     }
 
     public void save(Product product) {
